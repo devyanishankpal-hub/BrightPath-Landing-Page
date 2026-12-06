@@ -1,65 +1,28 @@
 import "./style.css";
-
-const app = document.querySelector("#app");
-
-app.innerHTML = `
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="BrightPath home">BrightPath</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
-      <span class="sr-only">Toggle navigation</span>
-      <span aria-hidden="true">☰</span>
-    </button>
-    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
-      <a href="#courses">Courses</a>
-      <a href="#features">Why BrightPath</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-  <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">LEARN • BUILD • GROW</p>
-        <h1>Build skills for a brighter future.</h1>
-        <p>Learn practical skills with clear lessons, guided projects, and a supportive learning path.</p>
-        <a class="primary-button" href="#courses">Explore courses</a>
-      </div>
-      <div class="hero-panel" aria-label="Learning progress illustration">
-        <div class="progress-card"><span>YOUR LEARNING JOURNEY</span><strong>One step at a time.</strong><div class="progress-track"><i></i></div><small>Keep learning every day</small></div>
-      </div>
-    </section>
-    <section id="features" class="section">
-      <p class="eyebrow">WHY CHOOSE US</p><h2>Learning that moves you forward</h2>
-      <div class="feature-grid">
-        <article class="feature-card"><span>01</span><h3>Practical lessons</h3><p>Focus on useful concepts and hands-on learning.</p></article>
-        <article class="feature-card"><span>02</span><h3>Flexible learning</h3><p>Learn at your own pace across your devices.</p></article>
-        <article class="feature-card"><span>03</span><h3>Build confidence</h3><p>Practice your skills with guided mini projects.</p></article>
-      </div>
-    </section>
-    <section id="courses" class="section courses">
-      <p class="eyebrow">START EXPLORING</p><h2>Popular learning paths</h2>
-      <div class="course-grid">
-        <article class="course-card"><div class="course-icon">⌘</div><h3>Web Development</h3><p>HTML, CSS and JavaScript fundamentals.</p><a href="#contact">Learn more →</a></article>
-        <article class="course-card"><div class="course-icon">⌁</div><h3>Programming Basics</h3><p>Understand logic and write your first programs.</p><a href="#contact">Learn more →</a></article>
-        <article class="course-card"><div class="course-icon">✦</div><h3>Digital Skills</h3><p>Build confidence with essential digital tools.</p><a href="#contact">Learn more →</a></article>
-      </div>
-    </section>
-    <section id="contact" class="contact"><h2>Ready to take your next step?</h2><p>Start learning something new today.</p><a class="primary-button" href="mailto:hello@brightpath.example">Get in touch</a></section>
-  </main>
-  <footer><span>© 2026 BrightPath</span><span>Learn something. Build something.</span></footer>
-`;
-
-const menuButton = document.querySelector(".menu-toggle");
-const navigation = document.querySelector("#main-nav");
-
-menuButton.addEventListener("click", () => {
-  const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-  menuButton.setAttribute("aria-expanded", String(!isOpen));
-  navigation.classList.toggle("is-open", !isOpen);
-});
-
-navigation.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    menuButton.setAttribute("aria-expanded", "false");
-    navigation.classList.remove("is-open");
-  });
-});
+const app=document.querySelector("#app");
+app.innerHTML=`
+<header class="site-header"><a class="brand" href="#" aria-label="BrightPath home">BrightPath</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">☰</button><nav id="main-nav" class="main-nav" aria-label="Main navigation"><a href="#courses">Courses</a><a href="#features">Why BrightPath</a><a href="#contact">Contact</a></nav></header>
+<main id="main-content">
+<section class="hero"><div class="hero-copy"><p class="eyebrow">LEARN • BUILD • GROW</p><h1>Build skills for a brighter future.</h1><p>Learn practical skills with clear lessons, guided projects, and a supportive learning path.</p><a class="primary-button" href="#courses">Explore courses</a></div><div class="hero-panel"><div class="progress-card"><span>YOUR LEARNING JOURNEY</span><strong>One step at a time.</strong><div class="progress-track"><i></i></div><small>Keep learning every day</small></div></div></section>
+<section id="features" class="section"><p class="eyebrow">WHY CHOOSE US</p><h2>Learning that moves you forward</h2><div class="feature-grid"><article class="feature-card"><span>01</span><h3>Practical lessons</h3><p>Focus on useful concepts and hands-on learning.</p></article><article class="feature-card"><span>02</span><h3>Flexible learning</h3><p>Learn at your own pace across your devices.</p></article><article class="feature-card"><span>03</span><h3>Build confidence</h3><p>Practice your skills with guided mini projects.</p></article></div></section>
+<section id="courses" class="section courses"><p class="eyebrow">START EXPLORING</p><h2>Popular learning paths</h2><div class="course-tools"><label for="course-filter">Filter courses</label><input id="course-filter" type="search" placeholder="Search courses..."><label class="remember-label"><input id="remember-input" type="checkbox"> Remember my search</label></div>
+<div class="tabs" role="tablist" aria-label="Course categories"><button id="tab-all" class="tab-button" role="tab" aria-selected="true" aria-controls="panel-all" tabindex="0">All courses</button><button id="tab-tech" class="tab-button" role="tab" aria-selected="false" aria-controls="panel-all" tabindex="-1">Technology</button><button id="tab-skills" class="tab-button" role="tab" aria-selected="false" aria-controls="panel-all" tabindex="-1">Digital skills</button></div>
+<div id="panel-all" class="course-grid" role="tabpanel" aria-labelledby="tab-all"><article class="course-card" data-category="tech"><div class="course-icon" aria-hidden="true">⌘</div><h3>Web Development</h3><p>HTML, CSS and JavaScript fundamentals.</p><button class="bookmark-button" data-bookmark="web" aria-pressed="false">☆ Save course</button></article><article class="course-card" data-category="tech"><div class="course-icon" aria-hidden="true">⌁</div><h3>Programming Basics</h3><p>Understand logic and write your first programs.</p><button class="bookmark-button" data-bookmark="programming" aria-pressed="false">☆ Save course</button></article><article class="course-card" data-category="skills"><div class="course-icon" aria-hidden="true">✦</div><h3>Digital Skills</h3><p>Build confidence with essential digital tools.</p><button class="bookmark-button" data-bookmark="digital" aria-pressed="false">☆ Save course</button></article></div><p id="course-status" role="status" aria-live="polite"></p></section>
+<section id="contact" class="contact"><h2>Ready to take your next step?</h2><p>Start learning something new today.</p><form id="interest-form"><label for="learner-name">Your name</label><input id="learner-name" type="text" placeholder="Enter your name"><button class="primary-button" type="submit">Save my details</button><p id="form-status" role="status" aria-live="polite"></p></form></section></main><footer><span>© 2026 BrightPath</span><span>Learn something. Build something.</span></footer>`;
+const keys={search:"brightpath-course-search",remember:"brightpath-remember-search",bookmarks:"brightpath-bookmarks",name:"brightpath-learner-name"};
+const menu=document.querySelector(".menu-toggle"),nav=document.querySelector("#main-nav");
+menu.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")==="true";menu.setAttribute("aria-expanded",String(!open));menu.setAttribute("aria-label",open?"Open navigation":"Close navigation");nav.classList.toggle("is-open",!open);});
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{menu.setAttribute("aria-expanded","false");nav.classList.remove("is-open");}));
+const filter=document.querySelector("#course-filter"),remember=document.querySelector("#remember-input"),cards=[...document.querySelectorAll(".course-card")],status=document.querySelector("#course-status");
+remember.checked=localStorage.getItem(keys.remember)==="true";if(remember.checked)filter.value=localStorage.getItem(keys.search)||"";
+let activeCategory="all";
+function render(){const q=filter.value.trim().toLowerCase();let count=0;cards.forEach(c=>{const show=(activeCategory==="all"||c.dataset.category===activeCategory)&&c.textContent.toLowerCase().includes(q);c.hidden=!show;if(show)count++;});status.textContent=`${count} courses shown.`;}
+filter.addEventListener("input",()=>{if(remember.checked)localStorage.setItem(keys.search,filter.value);render();});
+remember.addEventListener("change",()=>{localStorage.setItem(keys.remember,String(remember.checked));if(remember.checked)localStorage.setItem(keys.search,filter.value);else localStorage.removeItem(keys.search);});
+let bookmarks=[];try{bookmarks=JSON.parse(localStorage.getItem(keys.bookmarks)||"[]");if(!Array.isArray(bookmarks))bookmarks=[];}catch{bookmarks=[];}
+document.querySelectorAll("[data-bookmark]").forEach(b=>{const update=()=>{const saved=bookmarks.includes(b.dataset.bookmark);b.setAttribute("aria-pressed",String(saved));b.textContent=saved?"★ Saved":"☆ Save course";};update();b.addEventListener("click",()=>{const id=b.dataset.bookmark;bookmarks=bookmarks.includes(id)?bookmarks.filter(x=>x!==id):[...bookmarks,id];localStorage.setItem(keys.bookmarks,JSON.stringify(bookmarks));update();});});
+const tabs=[...document.querySelectorAll('[role="tab"]')];function activate(tab,focus=false){tabs.forEach(t=>{const on=t===tab;t.setAttribute("aria-selected",String(on));t.tabIndex=on?0:-1;});activeCategory=tab.id==="tab-tech"?"tech":tab.id==="tab-skills"?"skills":"all";render();if(focus)tab.focus();}
+tabs.forEach((t,i)=>{t.addEventListener("click",()=>activate(t));t.addEventListener("keydown",e=>{let n=i;if(e.key==="ArrowRight")n=(i+1)%tabs.length;else if(e.key==="ArrowLeft")n=(i-1+tabs.length)%tabs.length;else if(e.key==="Home")n=0;else if(e.key==="End")n=tabs.length-1;else return;e.preventDefault();activate(tabs[n],true);});});
+const name=document.querySelector("#learner-name"),formStatus=document.querySelector("#form-status");name.value=localStorage.getItem(keys.name)||"";
+document.querySelector("#interest-form").addEventListener("submit",e=>{e.preventDefault();const v=name.value.trim();if(!v){formStatus.textContent="Please enter your name before saving.";name.focus();return;}localStorage.setItem(keys.name,v);formStatus.textContent="Your details have been saved on this device.";});
+render();
